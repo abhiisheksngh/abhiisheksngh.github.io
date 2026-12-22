@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiet Notes</title>
+<meta name="claude:search" content="A minimalist personal blog with a list of essays, a reading view for each post and an about page. Serif type on a calm, pale layout with a dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f7;--ink:#19231f;--soft:#5a6862;--accent:#2b5c4d;--line:#d6ddd9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131a17;--ink:#e4ebe7;--soft:#98a7a0;--accent:#94c4b1;--line:#2b3631;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131a17;--ink:#e4ebe7;--soft:#98a7a0;--accent:#94c4b1;--line:#2b3631;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.175rem/1.7 Newsreader,Georgia,serif}
+.wrap{max-width:42rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:baseline}
+header a{text-decoration:none}
+.name{font-style:italic;font-size:1.5rem}
+nav{display:flex;gap:1.5rem}
+h1{font-weight:300;font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.12;margin:5rem 0 1rem}
+.lead{color:var(--soft);margin:0 0 4rem;max-width:32rem}
+.post{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1.6rem 0;border-top:1px solid var(--line);text-decoration:none}
+.post time,.date{color:var(--soft);font-size:1rem}
+.post strong{display:block;font-weight:500;font-size:1.45rem;line-height:1.3}
+.post span{color:var(--soft)}
+@media (max-width:32rem){.post{grid-template-columns:1fr;gap:.2rem}}
+footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1.5rem;color:var(--soft);font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="name" href="#home">Quiet Notes</a>
+<nav aria-label="Main"><a href="#home">Writing</a><a href="#about">About</a></nav>
+</header>
+<main id="view"></main>
+<footer>© 2026 Quiet Notes</footer>
+</div>
+<script>
+// Edit your posts here: id, date, title, summary, paragraphs
+const posts=[
+{id:"slow-mornings",date:"18 Dec 2026",title:"In praise of slow mornings",sum:"What changes when the first hour has no screen in it.",body:["For a long time my day began with other people’s news. I would read before I had a single thought of my own.","Now the first hour is for tea, a window and a notebook. Nothing remarkable happens, and that is the point."]},
+{id:"keeping-a-notebook",date:"2 Dec 2026",title:"Why I keep a paper notebook",sum:"A place for half-formed ideas that nobody will ever rate.",body:["A notebook doesn’t ask me to finish anything. A line can sit there for months until it finds a use.","Most never do, and I have stopped minding."]},
+{id:"walking",date:"14 Nov 2026",title:"Walking without a destination",sum:"Small things you only see at three kilometres an hour.",body:["When I walk to get somewhere, I see the route. When I walk for no reason, I see the street.","A blue door, a sleeping dog, the smell of something frying. It is enough for one evening."]}
+];
+function show(){
+  const h=location.hash.slice(1),v=document.getElementById("view"),p=posts.find(x=>x.id===h);
+  if(p) v.innerHTML=`<article><h1>${p.title}</h1><p class="date">${p.date}</p>${p.body.map(t=>`<p>${t}</p>`).join("")}<p><a href="#home">Back to all writing</a></p></article>`;
+  else if(h==="about") v.innerHTML=`<h1>About</h1><p>Hello. This is where you introduce yourself: who you are, what you like to write about and why you started.</p><p>Add an email address or social link so readers can reach you.</p>`;
+  else v.innerHTML=`<h1>Thoughts, written down slowly.</h1><p class="lead">A personal journal about everyday life, ideas and the things worth noticing.</p>`+posts.map(x=>`<a class="post" href="#${x.id}"><time>${x.date}</time><div><strong>${x.title}</strong><span>${x.sum}</span></div></a>`).join("");
+  scrollTo(0,0);
+}
+addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
